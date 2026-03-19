@@ -3,9 +3,10 @@ public class ControleVolume {
     private static final ControleVolume INSTANCE = new ControleVolume();
     private int volume;
 
-    private ControleVolume(){}
+    private ControleVolume(){
+        this.volume = 50;
+    }
     public static ControleVolume getInstance() {
-        int volume = 50;
         return INSTANCE;
     }
     public int getVolume(){
@@ -23,7 +24,11 @@ public class ControleVolume {
         if (passo < 0){
             throw new IllegalArgumentException("Passo deve ser > 0");
         }
-        volume -= passo;
+        if (volume - passo < 0){
+            volume = 0;
+        } else {
+            volume -= passo;
+        }
     }
     public void mutar(){
         volume = 0;
